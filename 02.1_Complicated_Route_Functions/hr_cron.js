@@ -71,7 +71,7 @@ const get_probation_period_83_days = async () => {
 		const usersManagers = data[i];
 
 		const rawSelect = knex.raw(
-			`first_name, last_name, start_date, manager, manager_name, position_name, deleted, DATE(start_date + INTERVAL '83 days') as probation`
+			`first_name, last_name, start_date, manager, manager_name, position_name, deleted, DATE(start_date + INTERVAL '90 days') as probation`
 		);
 		const eachUserAndManager = await knex(getUsersDB)
 			.select(rawSelect)
