@@ -16,6 +16,7 @@ const getUpcomingRRSPTodos = async (req, res) => {
 				? await knex(getHrTodosRRSPDB)
 						.select('*')
 						.where({ completed: completed })
+						.andWhereRaw("DATE(due_date) <= DATE(current_date + INTERVAL '30 days')")
 						.orderBy('due_date', 'asc')
 						.orderBy('preferred_name', 'asc')
 				: await knex(getHrTodosRRSPDB)
