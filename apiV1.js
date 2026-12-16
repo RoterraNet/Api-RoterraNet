@@ -46,6 +46,6 @@ router.use('/workorders', v1WorkordersRouter);
 
 router.use('/exams', v1ExamsRouter);
 
-router.use('/forms', v1SignableFormsRouter);
+router.use('/signableForms', v1SignableFormsRouter);
 
 module.exports = router;

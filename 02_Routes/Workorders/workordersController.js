@@ -9,7 +9,7 @@ const getWorkorders = async (req, res) => {
 			.select('workorder_id', 'workorder_name')
 			.whereNotNull('workorder_name')
 			.orderBy('workorder_name', 'desc')
-			.limit(1000);
+			.limit(2000);
 
 		res.status(200).json({
 			message: 'Workorder heats retrieved successfully',

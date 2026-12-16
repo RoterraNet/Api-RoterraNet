@@ -324,6 +324,10 @@ exports.postUsersPermissionsLogsDB = 'roterranet.users_permissions_logs';
 
 exports.getUserRightsDB = 'roterranet.user_rights'; // Change to users_rights => one day
 
+exports.signableFormsDB = 'roterranet.signable_forms';
+exports.signableFormsAssignmentsDB = 'roterranet.signable_forms_assignments';
+exports.signableFormsHistoryDB = 'roterranet.signable_forms_history';
+
 exports.getWorkordersDB = 'roterranet.view_workorders';
 exports.postWorkordersDB = 'roterranet.workorders_new'; // switch to regular workorders
 exports._addworkorderFN = 'roterranet._addworkorderFN';

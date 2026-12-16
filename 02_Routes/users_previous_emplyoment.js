@@ -5,6 +5,7 @@ const knex = require('../01_Database/connection');
 const database = require('../01_Database/database');
 const postUsersEmploymentRecordDB = database.postUsersEmploymentRecordDB;
 const getUsersEmploymentRecordDB = database.getUsersEmploymentRecordDB;
+const postOffboardingChecklistsDB = database.postOffboardingChecklistsDB;
 
 router.get('/:id', async (req, res) => {
 	const { id: user_id } = req.params;
@@ -47,7 +48,13 @@ router.put('/update_record', async (req, res) => {
 		const addRecordResponse = await knex(postUsersEmploymentRecordDB)
 			.update(values.update)
 			.where({ id: values.id })
-			.returning('id');
+			.returning(['user_id', 'end_date']);
+
+		const { user_id, end_date } = addRecordResponse[0];
+
+		const updateChecklistLastWorkday = await knex(postOffboardingChecklistsDB)
+			.update({ last_workday: end_date })
+			.where({ completed: false, user_id: user_id });
 
 		res.status(202).json({ message: 'Employment Information was updated', color: 'success' });
 	} catch (error) {
