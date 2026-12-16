@@ -122,9 +122,18 @@ const getTerminationReason = async (req, res) => {
 const updateTerminationReason = async (req, res) => {
 	const { id, update } = req.body;
 
-	console.log(id, update);
 	try {
-		const results = await knex(postUsersPreviousUsersDB).update(update).where({ id: id });
+		const results = await knex(postUsersPreviousUsersDB)
+			.update(update)
+			.where({ id: id })
+			.returning(['user_id', 'last_workday']);
+
+		const { user_id, last_workday } = results[0];
+
+		const updateChecklistLastWorkday = await knex(postOffboardingChecklistsDB)
+			.update({ last_workday: last_workday })
+			.where({ completed: false, user_id: user_id });
+
 		res.status(200).json(results);
 	} catch (error) {
 		console.error('Error fetching:', error);
