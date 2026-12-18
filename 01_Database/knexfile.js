@@ -49,11 +49,7 @@ module.exports = {
 			password: process.env.DB_PASSWORD,
 		},
 
-		// migrations: {
-		// 	directory: path.resolve(__dirname, 'migrations'),
-		// 	tableName: 'knex_migrations',
-		// 	schemaName: 'roterranet',
-		// },
+
 
 		pool: {
 			min: 0,
