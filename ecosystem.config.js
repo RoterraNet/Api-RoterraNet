@@ -43,3 +43,6 @@ module.exports = {
 		},
 	],
 };
+
+// pm2 start ecosystem.config.js --only roterranet-api,usa-api
+
