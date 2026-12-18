@@ -38,10 +38,11 @@ const birthday_auto_schedule = require('./06_Scheduled_Cron_Jobs/birthday_auto_s
 const hr_email_schedule = require('./06_Scheduled_Cron_Jobs/hr_email_schedule');
 // const PostgressBackup = require('./06_Scheduled_Cron_Jobs/PostgressBackup.js');
 
-scheduled_quotes_emails();
-hr_email_schedule();
-birthday_auto_schedule();
-
+if (process.env.ENABLE_SCHEDULED_JOBS === 'true') {
+	scheduled_quotes_emails();
+	hr_email_schedule();
+	birthday_auto_schedule();
+}
 // ROUTES ARE ALL HERE -> look at app.use("/") -> this gives you an idea of the url
 const baseRouter = require('./02_Routes/01_base_Router');
 
@@ -182,7 +183,7 @@ app.use((err, req, res, next) => {
 
 	res.status(err.status || 500).json({
 		error: err.message || 'Internal server error',
-		color: 'error'
+		color: 'error',
 	});
 });
 
