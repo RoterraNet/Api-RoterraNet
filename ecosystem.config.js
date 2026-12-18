@@ -1,5 +1,5 @@
 const sharedEnv = {
-	ADDRESS: 'http://192.168.2.144:',
+	ADDRESS: 'http://192.168.2.73:',
 	SEPARATOR: '%pilesofrocks%',
 	SIGNATURE: '%pilesofSignatures%',
 
